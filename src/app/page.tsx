@@ -77,7 +77,7 @@ const PRODUCT_PREVIEWS = [
 ] as const;
 
 const HERO_COPY =
-  'Patient records, visits, theatre scheduling, billing, and compliance — running as connected services instead of a pile of spreadsheets and side channels.';
+  'Patient records, visits, wards, theatre, diagnostics and billing — moving together, so your teams can focus on the person in front of them.';
 
 const MOBILE_SHOWCASES = [
   {
@@ -215,7 +215,6 @@ const SECURITY = [
 
 export default function Home() {
   const [navOpen, setNavOpen] = useState(false);
-  const [typedHeroCopy, setTypedHeroCopy] = useState('');
   const [activeRole, setActiveRole] = useState('DOCTOR');
   const [activePreview, setActivePreview] = useState<(typeof PRODUCT_PREVIEWS)[number]['id']>('patient');
   const [previewIntroVisible, setPreviewIntroVisible] = useState(false);
@@ -255,25 +254,6 @@ export default function Home() {
       publisher: { '@id': 'https://www.wellflexia.com/#organization' },
     },
   ];
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const timeout = window.setTimeout(() => setTypedHeroCopy(HERO_COPY), 0);
-      return () => window.clearTimeout(timeout);
-    }
-
-    let characterIndex = 0;
-    const timer = window.setInterval(() => {
-      characterIndex += 1;
-      setTypedHeroCopy(HERO_COPY.slice(0, characterIndex));
-
-      if (characterIndex >= HERO_COPY.length) {
-        window.clearInterval(timer);
-      }
-    }, 34);
-
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     const element = previewSectionRef.current;
@@ -333,7 +313,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div ref={homeRef} className="min-h-screen !bg-[#FAFAF8] font-sans">
+    <div id="wellflexia-home" ref={homeRef} className="min-h-screen overflow-x-clip !bg-[#FAFAF8] font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -341,22 +321,48 @@ export default function Home() {
         }}
       />
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,700&display=swap');
         .font-sans { font-family: 'Montserrat', ui-sans-serif, system-ui, sans-serif; }
-        @keyframes heroTypewriterCaret {
-          50% { opacity: 0; }
+        #wellflexia-home .font-light { font-weight: 300 !important; }
+        #wellflexia-home .font-normal { font-weight: 400 !important; }
+        #wellflexia-home .font-medium { font-weight: 500 !important; }
+        #wellflexia-home .font-semibold { font-weight: 600 !important; }
+        #wellflexia-home .font-bold { font-weight: 700 !important; }
+        #wellflexia-home .font-extrabold { font-weight: 800 !important; }
+        #wellflexia-home .font-black { font-weight: 900 !important; }
+        #wellflexia-home h2 {
+          font-size: clamp(1.75rem, 3.2vw, 2.5rem) !important;
+          line-height: 1.08;
+          letter-spacing: -0.06em;
         }
-        .hero-typewriter-caret {
-          display: inline-block;
-          width: 1px;
-          height: 0.9em;
-          margin-left: 2px;
-          vertical-align: -0.08em;
-          background: #5DCAA5;
-          animation: heroTypewriterCaret 850ms steps(1, end) infinite;
+        #wellflexia-home .home-eyebrow-copy {
+          font-size: 11px;
+          letter-spacing: 0.12em;
+          white-space: nowrap;
         }
-        @media (prefers-reduced-motion: reduce) {
-          .hero-typewriter-caret { animation: none; }
+        #wellflexia-home [class*="text-[7px]"],
+        #wellflexia-home [class*="text-[8px]"],
+        #wellflexia-home [class*="text-[9px]"] {
+          font-size: 10px !important;
+        }
+        #wellflexia-home [class*="text-[10px]"],
+        #wellflexia-home [class*="text-[10.5px]"],
+        #wellflexia-home [class*="text-[11px]"] {
+          font-size: 12px !important;
+        }
+        #wellflexia-home [class*="text-[11.5px]"] {
+          font-size: 13px !important;
+        }
+        #wellflexia-home [class*="text-[12px]"],
+        #wellflexia-home [class*="text-[12.5px]"],
+        #wellflexia-home [class*="text-[13px]"],
+        #wellflexia-home [class*="text-[13.5px]"] {
+          font-size: 14px !important;
+        }
+        @media (max-width: 639px) {
+          #wellflexia-home .home-eyebrow-copy {
+            font-size: 10px;
+            letter-spacing: 0.07em;
+          }
         }
         @keyframes floatSlow {
           0%, 100% { transform: translateY(0px); }
@@ -514,274 +520,159 @@ export default function Home() {
         }
       `}</style>
 
-      <header className="sticky top-0 z-50 border-b !border-[#E8E6E0] !bg-[#FAFAF8]/85 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-6 sm:py-4 lg:px-8">
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            <span className="text-[20px] font-bold italic tracking-[-0.02em] !text-[#14231A] sm:text-[22px]">
+      <header className="sticky top-0 z-50 border-b !border-white/[0.08] !bg-[#07150F]/95 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-3 sm:px-8 lg:px-12">
+          <a href="#home" aria-label="Wellflexia home" className="flex items-center gap-2.5">
+            <span className="text-[20px] font-bold italic tracking-[-0.02em] !text-white sm:text-[22px]">
               well<span className="!text-[#1D9E75] underline decoration-[#1D9E75]/30 underline-offset-4">flex</span>ia !
             </span>
-          </div>
+          </a>
 
-          <nav className="hidden items-center gap-6 lg:flex xl:gap-8">
-            <a href="#platform" className="text-[13px] font-semibold !text-[#5c5c56] transition hover:!text-[#14231A]">Platform</a>
-            <a href="#preview" className="text-[13px] font-semibold !text-[#5c5c56] transition hover:!text-[#14231A]">Product preview</a>
-            <a href="#mobile" className="text-[13px] font-semibold !text-[#5c5c56] transition hover:!text-[#14231A]">Mobile</a>
-            <a href="#roles" className="text-[13px] font-semibold !text-[#5c5c56] transition hover:!text-[#14231A]">Roles</a>
-            <a href="#security" className="text-[13px] font-semibold !text-[#5c5c56] transition hover:!text-[#14231A]">Security</a>
-            <a href="#guest" className="text-[13px] font-semibold !text-[#5c5c56] transition hover:!text-[#14231A]">Guest access</a>
+          <nav className="hidden items-center gap-7 lg:flex">
+            <a href="#platform" className="text-[12px] font-semibold !text-white/65 transition hover:!text-white">Platform</a>
+            <a href="#preview" className="text-[12px] font-semibold !text-white/65 transition hover:!text-white">Product</a>
+            <a href="#roles" className="text-[12px] font-semibold !text-white/65 transition hover:!text-white">For your team</a>
+            <a href="#security" className="text-[12px] font-semibold !text-white/65 transition hover:!text-white">Security</a>
           </nav>
 
           <div className="hidden items-center gap-2.5 sm:flex">
-            <a href="/login" className="rounded-full px-3.5 py-2 text-[13px] font-semibold !text-[#14231A] transition hover:!bg-[#F0FAF5] hover:!text-[#1D9E75]">Sign in</a>
-            <a
-              href="/guest-access"
-              className="inline-flex items-center gap-1.5 rounded-full !bg-[#0C1A12] px-4 py-2 text-[13px] font-semibold !text-white transition hover:!bg-[#14231A] active:scale-[0.97]"
-            >
-              Request guest access
-              <ArrowRight size={13} />
+            <a href="/login" className="rounded-full px-4 py-2 text-[12px] font-bold !text-white/80 transition hover:!text-white">Sign in</a>
+            <a href="/guest-access" className="inline-flex items-center gap-2 rounded-full !bg-[#1D9E75] px-4 py-2.5 text-[12px] font-bold !text-white transition hover:!bg-[#1a8a68] active:scale-[0.98]">
+              Request access <ArrowUpRight size={13} />
             </a>
           </div>
 
           <button
             onClick={() => setNavOpen((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border !border-[#E8E6E0] !text-[#14231A] sm:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border !border-white/15 !text-white sm:hidden"
             aria-label="Toggle menu"
+            aria-expanded={navOpen}
           >
-            {navOpen ? <X size={16} /> : <Menu size={16} />}
+            {navOpen ? <X size={17} /> : <Menu size={17} />}
           </button>
         </div>
 
         {navOpen && (
-          <div className="border-t !border-[#E8E6E0] px-5 py-4 sm:hidden">
-            <div className="flex flex-col gap-3">
-              <a href="#platform" className="text-[13px] font-semibold !text-[#5c5c56]">Platform</a>
-              <a href="#preview" onClick={() => setNavOpen(false)} className="text-[13px] font-semibold !text-[#5c5c56]">Product preview</a>
-              <a href="#mobile" onClick={() => setNavOpen(false)} className="text-[13px] font-semibold !text-[#5c5c56]">Mobile experience</a>
-              <a href="#roles" className="text-[13px] font-semibold !text-[#5c5c56]">Roles</a>
-              <a href="#security" className="text-[13px] font-semibold !text-[#5c5c56]">Security</a>
-              <a href="#guest" className="text-[13px] font-semibold !text-[#5c5c56]">Guest access</a>
-              <div className="mt-2 flex flex-row gap-2">
-                <a href="/login" className="flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-full border !border-[#E8E6E0] px-2 py-2 text-center text-[12px] font-semibold !text-[#14231A]">Sign in</a>
-                <a href="/guest-access" className="flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-full !bg-[#0C1A12] px-2 py-2 text-center text-[11px] font-semibold leading-tight !text-white">Request guest access</a>
+          <div className="border-t !border-white/10 !bg-[#07150F] px-5 py-5 sm:hidden">
+            <div className="flex flex-col gap-4">
+              <a href="#platform" onClick={() => setNavOpen(false)} className="text-[14px] font-semibold !text-white/80">Platform</a>
+              <a href="#preview" onClick={() => setNavOpen(false)} className="text-[14px] font-semibold !text-white/80">Product</a>
+              <a href="#mobile" onClick={() => setNavOpen(false)} className="text-[14px] font-semibold !text-white/80">Mobile experience</a>
+              <a href="#roles" onClick={() => setNavOpen(false)} className="text-[14px] font-semibold !text-white/80">For your team</a>
+              <a href="#security" onClick={() => setNavOpen(false)} className="text-[14px] font-semibold !text-white/80">Security</a>
+              <div className="mt-1 grid grid-cols-2 gap-2">
+                <a href="/login" className="flex min-h-11 items-center justify-center rounded-full border !border-white/15 text-[12px] font-bold !text-white">Sign in</a>
+                <a href="/guest-access" className="flex min-h-11 items-center justify-center gap-1 rounded-full !bg-[#1D9E75] px-2 text-center text-[12px] font-bold !text-white">Request access <ArrowUpRight size={13} /></a>
               </div>
             </div>
           </div>
         )}
       </header>
 
-      <section className="relative isolate overflow-hidden !bg-[#081B13]">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(115deg, rgba(8,27,19,0.98) 0%, rgba(8,27,19,0.72) 48%, rgba(14,48,35,0.3) 100%)',
-            backgroundSize: '24px 24px, 100% 100%',
-          }}
-        />
-        <div className="pointer-events-none absolute -left-40 top-12 h-[420px] w-[420px] rounded-full !bg-[#1D9E75]/10 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-36 bottom-[-160px] h-[560px] w-[560px] rounded-full !bg-[#5DCAA5]/[0.12] blur-[140px]" />
+      <section id="home" className="relative isolate overflow-hidden !bg-[#07150F]">
+        <div className="pointer-events-none absolute -left-48 top-0 h-[560px] w-[560px] rounded-full !bg-[#1D9E75]/[0.12] blur-[150px]" />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.14]" style={{ backgroundImage: 'radial-gradient(rgba(226,241,218,0.28) 0.7px, transparent 0.7px)', backgroundSize: '24px 24px' }} />
 
-        <div className="relative mx-auto grid min-h-[calc(100svh-68px)] max-w-7xl grid-cols-1 items-center gap-12 px-5 py-14 sm:px-6 sm:py-16 lg:min-h-[730px] lg:grid-cols-[0.88fr_1.12fr] lg:gap-8 lg:px-8 lg:py-20 xl:gap-12">
+        <div className="relative mx-auto grid min-h-[calc(100svh-64px)] max-w-[1440px] grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:min-h-[760px] lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:px-12 lg:py-16">
           <div data-scroll-reveal="left" className="relative z-10 text-center lg:text-left">
-            <div className="mx-auto mb-6 inline-flex items-center gap-2.5 rounded-full border !border-[#79D7AE]/20 !bg-[#79D7AE]/[0.08] px-3.5 py-2 lg:mx-0">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full !bg-[#70D5A8]/60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full !bg-[#70D5A8]" />
-              </span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.16em] !text-[#9BE6C0] sm:text-[11px]">One connected care platform</span>
+            <div className="mx-auto mb-7 inline-flex items-center gap-2.5 lg:mx-0">
+              <span className="hidden h-px w-8 !bg-[#5DCAA5] sm:block" />
+              <span className="home-eyebrow-copy font-bold uppercase !text-[#5DCAA5]">Hospital operations, reconnected</span>
             </div>
 
-            <h1 className="mx-auto max-w-[620px] text-[43px] font-extrabold leading-[0.99] tracking-[-0.065em] !text-[#F7F8F3] sm:text-[60px] md:text-[68px] lg:mx-0 lg:text-[64px] xl:text-[72px]">
-              The care is human.
-              <span className="mt-1 block font-medium italic tracking-[-0.07em] !text-[#86DDB5]">Your systems should be too.</span>
+            <h1 className="mx-auto max-w-[570px] text-[clamp(2.5rem,5.4vw,4.6rem)] font-bold leading-[0.98] tracking-[-0.055em] !text-[#F5F4ED] lg:mx-0">
+              <span className="block">The system behind</span>
+              <span className="mt-1 block !text-[#5DCAA5]">better care.</span>
             </h1>
 
-            <p
-              aria-label={HERO_COPY}
-              className="mx-auto mt-6 min-h-[4.5em] max-w-[490px] text-[14px] font-medium leading-[1.85] !text-[#B3C5B9] sm:text-[15px] lg:mx-0"
-            >
-              <span aria-hidden="true">{typedHeroCopy}</span>
-              <span className="hero-typewriter-caret" aria-hidden="true" />
+            <p aria-label={HERO_COPY} className="mx-auto mt-6 max-w-[470px] text-[14px] font-medium leading-[1.8] !text-[#B6C1B8] sm:text-[15px] lg:mx-0">
+              {HERO_COPY}
             </p>
 
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row lg:justify-start">
-              <a
-                href="/login"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full !bg-[#89E2B8] px-6 py-3 text-[13px] font-extrabold !text-[#0D2A1D] shadow-[0_10px_30px_rgba(93,202,165,0.18)] transition hover:!bg-[#A1EBC8] active:scale-[0.98] sm:text-[14px]"
-              >
-                Sign in to Wellflexia
-                <ArrowRight size={15} />
+              <a href="#preview" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full !bg-[#1D9E75] px-6 py-3 text-[13px] font-bold !text-white transition hover:!bg-[#1a8a68] active:scale-[0.98] sm:text-[14px]">
+                See how it works <ArrowRight size={15} />
               </a>
-              <a
-                href="/guest-access"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border !border-white/15 !bg-white/[0.035] px-6 py-3 text-[13px] font-bold !text-white transition hover:!border-white/25 hover:!bg-white/[0.08] active:scale-[0.98] sm:text-[14px]"
-              >
-                Request guest access
-                <ArrowUpRight size={15} />
+              <a href="/login" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border !border-white/20 !bg-white/[0.035] px-6 py-3 text-[12px] font-bold !text-white transition hover:!bg-white/[0.08] active:scale-[0.98] sm:text-[13px]">
+                Sign in to your workspace <ArrowUpRight size={14} />
               </a>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start">
-              <span className="inline-flex items-center gap-2 text-[11px] font-semibold !text-[#DCE8DF] sm:text-[12px]">
-                <CheckCircle2 size={14} className="!text-[#81DBB1]" />
-                5 connected services
-              </span>
-              <span className="hidden h-1 w-1 rounded-full !bg-white/25 sm:block" />
-              <span className="inline-flex items-center gap-2 text-[11px] font-semibold !text-[#DCE8DF] sm:text-[12px]">
-                <ShieldCheck size={14} className="!text-[#81DBB1]" />
-                8 role-aware teams
-              </span>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] font-semibold !text-[#D6DED6] sm:text-[11px] lg:justify-start">
+              <span className="inline-flex items-center gap-2"><CheckCircle2 size={13} className="!text-[#5DCAA5]" /> One connected patient record</span>
+              <span className="hidden h-1 w-1 rounded-full !bg-white/35 sm:block" />
+              <span className="inline-flex items-center gap-2"><ShieldCheck size={13} className="!text-[#5DCAA5]" /> Access, always role-aware</span>
             </div>
           </div>
 
           <div data-scroll-reveal="right" className="relative mx-auto w-full max-w-[700px] lg:mx-0 lg:max-w-none">
-            <div className="absolute -inset-8 rounded-[40px] !bg-[#5DCAA5]/[0.08] blur-3xl" />
-            <div className="relative rounded-[26px] border !border-white/10 !bg-white/[0.08] p-2 shadow-[0_36px_110px_rgba(0,0,0,0.34)] backdrop-blur-sm sm:rounded-[30px] sm:p-3">
-              <div className="overflow-hidden rounded-[19px] !bg-[#F5F7F3] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] sm:rounded-[22px]">
-                <div className="flex h-12 items-center justify-between border-b !border-[#E7ECE6] !bg-white px-3 sm:h-[54px] sm:px-5">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-[9px] !bg-[#0D2A1D] text-[13px] font-extrabold !text-[#95E4BE]">w</span>
-                    <span className="text-[10px] font-extrabold tracking-[-0.02em] !text-[#23382D] sm:text-[11px]">WELLFLEXIA</span>
-                    <span className="hidden h-4 w-px !bg-[#E6EAE4] sm:block" />
-                    <span className="hidden text-[10px] font-semibold !text-[#858F86] sm:block">Operations</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 sm:gap-4">
-                    <span className="hidden rounded-full !bg-[#F2F6F1] px-2.5 py-1 text-[9px] font-semibold !text-[#778278] sm:inline-flex">Demo workspace</span>
-                    <div className="flex h-7 w-7 items-center justify-center rounded-full !bg-[#DCEFE3] text-[9px] font-extrabold !text-[#2A7654]">DA</div>
-                  </div>
-                </div>
-
-                <div className="grid min-h-[360px] grid-cols-[38px_1fr] sm:min-h-[430px] sm:grid-cols-[54px_1fr] lg:min-h-[450px]">
-                  <aside className="flex flex-col items-center gap-3 border-r !border-[#E8ECE7] !bg-white py-4 sm:gap-4 sm:py-5" aria-label="Dashboard preview navigation">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-lg !bg-[#EAF7EF] !text-[#23845A] sm:h-8 sm:w-8"><LayoutDashboard size={15} /></div>
-                    {[CalendarDays, UserRound, BedDouble, ClipboardList].map((Icon, index) => (
-                      <div key={index} className="flex h-7 w-7 items-center justify-center rounded-lg !text-[#A5ADA5] sm:h-8 sm:w-8">
-                        <Icon size={15} />
-                      </div>
-                    ))}
-                    <div className="mt-auto flex h-7 w-7 items-center justify-center rounded-lg !text-[#A5ADA5] sm:h-8 sm:w-8"><Settings2 size={15} /></div>
-                  </aside>
-
-                  <div className="min-w-0 p-3 sm:p-5 lg:p-6">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <p className="m-0 text-[8px] font-extrabold uppercase tracking-[0.13em] !text-[#738078] sm:text-[9px]">Wednesday · 08:42 AM</p>
-                        <p className="mt-1 text-[13px] font-extrabold tracking-[-0.04em] !text-[#1E3328] sm:text-[17px]">Good morning, Dr. Adeyemi</p>
-                      </div>
-                      <button type="button" aria-label="Preview search" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border !border-[#E8ECE7] !bg-white !text-[#758179] sm:h-8 sm:w-8">
-                        <Search size={13} />
-                      </button>
-                    </div>
-
-                    <div className="mt-4 grid grid-cols-3 gap-2 sm:mt-5 sm:gap-3">
-                      {[
-                        { label: 'Visits today', value: '28', note: '+6 from yesterday', color: '#21845A' },
-                        { label: 'Beds in use', value: '18/24', note: '6 available', color: '#5478CB' },
-                        { label: 'Awaiting review', value: '04', note: 'Lab results', color: '#D99540' },
-                      ].map((metric) => (
-                        <div key={metric.label} className="min-w-0 rounded-[11px] border !border-[#E8ECE7] !bg-white p-2.5 sm:rounded-[13px] sm:p-3.5">
-                          <p className="truncate text-[7px] font-bold !text-[#79857C] sm:text-[9px]">{metric.label}</p>
-                          <p className="mt-1 text-[15px] font-extrabold leading-none tracking-[-0.05em] !text-[#23382D] sm:mt-1.5 sm:text-[20px]">{metric.value}</p>
-                          <p className="mt-1 hidden truncate text-[8px] font-semibold sm:block" style={{ color: metric.color }}>{metric.note}</p>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-3 grid grid-cols-1 gap-3 sm:mt-4 sm:grid-cols-[1.25fr_0.75fr]">
-                      <div className="rounded-[12px] border !border-[#E8ECE7] !bg-white p-3 sm:rounded-[14px] sm:p-3.5">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <p className="m-0 text-[9px] font-extrabold !text-[#293D31] sm:text-[10px]">Today&apos;s patient flow</p>
-                            <p className="mt-0.5 text-[7px] font-medium !text-[#89938B] sm:text-[8px]">A clear view across every visit</p>
-                          </div>
-                          <span className="rounded-full !bg-[#EAF7EF] px-2 py-1 text-[7px] font-bold !text-[#26845B] sm:text-[8px]">On track</span>
-                        </div>
-                        <div className="mt-3 flex items-center justify-between gap-2">
-                          <div className="min-w-0 flex-1 space-y-2.5">
-                            {[
-                              { time: '08:30', label: 'Patient check-in', state: 'Complete', tone: '#27845D' },
-                              { time: '09:15', label: 'Clinical assessment', state: 'In progress', tone: '#5080C5' },
-                              { time: '10:00', label: 'Lab results review', state: 'Next up', tone: '#C58D43' },
-                            ].map((item) => (
-                              <div key={item.time} className="flex min-w-0 items-center gap-2">
-                                <span className="w-7 shrink-0 font-mono text-[7px] font-semibold !text-[#919B93] sm:w-8 sm:text-[8px]">{item.time}</span>
-                                <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: item.tone }} />
-                                <span className="min-w-0 flex-1 truncate text-[7px] font-semibold !text-[#526157] sm:text-[8px]">{item.label}</span>
-                                <span className="hidden text-[7px] font-semibold !text-[#929B94] md:block">{item.state}</span>
-                              </div>
-                            ))}
-                          </div>
-                          <div className="relative hidden h-[72px] w-[86px] shrink-0 items-end gap-1 rounded-lg !bg-[#F7F9F6] px-2 pb-2 sm:flex">
-                            {[28, 42, 34, 55, 45, 63, 48, 69].map((height, index) => (
-                              <span key={index} className={`flex-1 rounded-t-sm ${index === 7 ? '!bg-[#57B989]' : '!bg-[#CDE9D7]'}`} style={{ height: `${height}%` }} />
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="rounded-[12px] border !border-[#E8ECE7] !bg-white p-3 sm:rounded-[14px] sm:p-3.5">
-                        <div className="flex items-center justify-between">
-                          <p className="m-0 text-[9px] font-extrabold !text-[#293D31] sm:text-[10px]">Ward capacity</p>
-                          <BedDouble size={13} className="!text-[#27845D]" />
-                        </div>
-                        <p className="mt-3 text-[21px] font-extrabold leading-none tracking-[-0.06em] !text-[#23382D] sm:text-[26px]">75<span className="ml-1 text-[10px] font-bold tracking-normal !text-[#89938B]">%</span></p>
-                        <div className="mt-2 h-1.5 overflow-hidden rounded-full !bg-[#E9EFE9]">
-                          <div className="h-full w-3/4 rounded-full !bg-[#51B888]" />
-                        </div>
-                        <div className="mt-2.5 flex items-center justify-between text-[7px] font-semibold !text-[#7E8980] sm:text-[8px]">
-                          <span>18 occupied</span>
-                          <span>6 available</span>
-                        </div>
-                        <div className="mt-3 flex items-center gap-1.5 border-t !border-[#EEF1ED] pt-2.5">
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full !bg-[#EAF7EF] !text-[#27845D]"><CheckCircle2 size={11} /></span>
-                          <span className="text-[7px] font-semibold !text-[#66736A] sm:text-[8px]">Ward teams up to date</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            <div className="absolute -inset-8 rounded-[42px] !bg-[#1D9E75]/[0.12] blur-[60px]" />
+            <figure className="relative m-0 aspect-[1.04/1] overflow-hidden rounded-[26px] border !border-white/15 !bg-[#173225] shadow-[0_34px_100px_rgba(0,0,0,0.42)] sm:aspect-[1.22/1] sm:rounded-[34px] lg:aspect-[1.03/1]">
+              <Image
+                src="/images/care-team.webp"
+                alt="A doctor and nurse reviewing care together"
+                fill
+                priority
+                sizes="(min-width: 1024px) 52vw, 100vw"
+                className="object-cover object-center transition-transform duration-1000 hover:scale-[1.025]"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07150F]/90 via-[#07150F]/10 to-[#07150F]/10" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07150F]/25 via-transparent to-transparent" />
+              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border !border-white/20 !bg-[#07150F]/55 px-3 py-2 backdrop-blur-md sm:left-6 sm:top-6">
+                <span className="h-1.5 w-1.5 rounded-full !bg-[#5DCAA5]" />
+                <span className="text-[8px] font-bold uppercase tracking-[0.14em] !text-white sm:text-[9px]">Care, connected</span>
               </div>
-              <div className="flex items-center justify-center gap-1.5 py-2">
-                <ShieldCheck size={10} className="!text-[#A9DEC3]" />
-                <span className="text-[8px] font-semibold tracking-[0.02em] !text-[#D0E0D5]">Illustrative dashboard · Demo data</span>
-              </div>
-            </div>
+              <figcaption className="absolute bottom-0 left-0 right-0 flex flex-col gap-4 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-7 lg:p-8">
+                <div className="max-w-[360px]">
+                  <p className="m-0 text-[9px] font-bold uppercase tracking-[0.12em] !text-[#5DCAA5]">One clear patient story</p>
+                  <p className="mt-2 text-[19px] font-semibold leading-tight tracking-[-0.04em] !text-white sm:text-[23px]">Every handoff has the context it needs.</p>
+                </div>
+                <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border !border-white/20 !bg-[#07150F]/55 px-3 py-2 text-[9px] font-semibold !text-white/90 backdrop-blur-md">
+                  <Activity size={12} className="!text-[#5DCAA5]" /> Patient → visit → care
+                </span>
+              </figcaption>
+            </figure>
 
-            <div className="absolute -left-5 top-[24%] hidden animate-[floatSlow_5s_ease-in-out_infinite] items-center gap-2.5 rounded-2xl border !border-[#E3EBE4] !bg-white px-3.5 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.18)] sm:flex lg:-left-7">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl !bg-[#EAF7EF] !text-[#27845D]"><CheckCircle2 size={16} /></span>
+            <div className="absolute -bottom-5 right-4 hidden items-center gap-3 rounded-[18px] border !border-[#E7EDE5] !bg-white p-3.5 shadow-[0_20px_55px_rgba(0,0,0,0.25)] sm:flex lg:-left-8 lg:right-auto">
+              <span className="flex h-9 w-9 items-center justify-center rounded-[12px] !bg-[#EDF7E3] !text-[#4E7D29]"><ClipboardCheck size={17} /></span>
               <span>
-                <span className="block text-[8px] font-bold uppercase tracking-[0.09em] !text-[#819087]">Care, connected</span>
-                <span className="mt-0.5 block text-[10px] font-extrabold !text-[#20392B]">One patient record</span>
+                <span className="block text-[8px] font-bold uppercase tracking-[0.12em] !text-[#879184]">One connected workflow</span>
+                <span className="mt-0.5 block text-[11px] font-extrabold !text-[#203126]">From intake to invoice</span>
               </span>
             </div>
+          </div>
+        </div>
 
-            <div className="absolute -right-3 bottom-[11%] hidden animate-[floatSlower_6s_ease-in-out_infinite] items-center gap-2.5 rounded-2xl border !border-[#E3EBE4] !bg-white px-3.5 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.18)] sm:flex lg:-right-5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl !bg-[#F0F4FF] !text-[#5375C7]"><BedDouble size={16} /></span>
-              <span>
-                <span className="block text-[8px] font-bold uppercase tracking-[0.09em] !text-[#819087]">Ward B · Live</span>
-                <span className="mt-0.5 block text-[10px] font-extrabold !text-[#20392B]">6 beds available</span>
-              </span>
+        <div className="relative border-t !border-white/[0.09]">
+          <div className="mx-auto grid max-w-[1440px] gap-3 px-5 py-5 sm:px-8 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-10 lg:px-12">
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] !text-[#91A296]">One platform, across</span>
+            <div className="grid grid-cols-2 gap-2 min-[380px]:grid-cols-3 lg:flex lg:justify-end lg:gap-2.5">
+              {['Patients', 'Visits', 'Wards', 'Theatre', 'Diagnostics', 'Billing'].map((item) => (
+                <span key={item} className="inline-flex min-h-9 items-center gap-2 rounded-full border !border-white/[0.1] !bg-white/[0.035] px-3 text-[11px] font-semibold !text-[#E1E8E1] lg:min-h-10 lg:px-3.5 lg:text-[12px]">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full !bg-[#5DCAA5]" />
+                  {item}
+                </span>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      <section id="platform" className="relative my-2 overflow-hidden border-b !border-[#E8E6E0] !bg-white py-16 sm:my-0 sm:py-20 lg:py-24">
-        <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full !bg-[#1D9E75]/[0.06] blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-36 -left-20 h-80 w-80 rounded-full !bg-[#D97706]/[0.05] blur-3xl" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <div data-scroll-reveal="left" className="mb-10 flex flex-col gap-5 sm:mb-14 lg:flex-row lg:items-end lg:justify-between">
-            <div className="flex max-w-2xl flex-col gap-6">
-              <div className="inline-flex self-start items-center gap-2 rounded-full border !border-[#1D9E75]/15 !bg-[#F0FAF5] px-3 py-1.5">
-                <span className="h-1.5 w-1.5 rounded-full !bg-[#1D9E75]" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.12em] !text-[#1D9E75]">The patient journey</span>
-              </div>
-              <h2 className="m-0 text-[30px] font-extrabold leading-tight tracking-[-0.035em] !text-[#14231A] sm:text-[38px] lg:text-[44px]">
-                From first visit to follow-up, <span className="!text-[#1D9E75]">connected.</span>
+      <section id="platform" className="relative overflow-hidden border-b !border-[#E4E6DD] !bg-[#F1F1E9] py-16 sm:py-20 lg:py-24">
+        <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full !bg-[#A7C766]/[0.16] blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-36 -left-20 h-80 w-80 rounded-full !bg-[#D97706]/[0.04] blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <div data-scroll-reveal="left" className="mb-10 grid gap-6 sm:mb-14 lg:grid-cols-[1.1fr_0.7fr] lg:items-end">
+            <div>
+              <p className="mb-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.16em] !text-[#557A32]">
+                <span className="h-px w-7 !bg-[#739D3A]" /> 01 / The patient journey
+              </p>
+              <h2 className="m-0 max-w-[780px] text-[clamp(2.2rem,4.4vw,4rem)] font-semibold leading-[1.02] tracking-[-0.065em] !text-[#14231A]">
+                The whole story.<br className="hidden sm:block" /> Not another handoff.
               </h2>
             </div>
-            <p className="max-w-md text-[13.5px] font-medium leading-relaxed !text-[#6b6b64] sm:text-[14px] lg:pb-1">
-              Care is a series of important moments. Wellflexia keeps the patient record moving with the people and decisions around it.
+            <p className="max-w-[390px] text-[13px] font-medium leading-[1.8] !text-[#626B5F] sm:text-[14px] lg:justify-self-end">
+              A patient&apos;s care doesn&apos;t happen in one room. Wellflexia keeps the record, decisions and next steps moving with them.
             </p>
           </div>
 
@@ -793,18 +684,18 @@ export default function Home() {
                 <article
                   key={step.number}
                   data-scroll-reveal-item
-                  className="group relative rounded-2xl border !border-[#E8E6E0] !bg-white p-5 shadow-[0_8px_30px_rgba(20,35,26,0.035)] transition duration-300 hover:-translate-y-1 hover:!border-[#1D9E75]/30 hover:shadow-[0_18px_40px_rgba(20,35,26,0.09)] sm:p-6"
+                  className="group relative rounded-[20px] border !border-[#DFE2D8] !bg-white/75 p-5 shadow-[0_10px_26px_rgba(32,45,27,0.025)] transition duration-300 hover:-translate-y-1 hover:!border-[#92AB69] hover:!bg-white hover:shadow-[0_18px_40px_rgba(20,35,26,0.08)] sm:p-6"
                 >
                   <div className="relative mb-7 flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border !border-[#1D9E75]/15 !bg-[#F0FAF5] !text-[#1D9E75] transition duration-300 group-hover:!bg-[#1D9E75] group-hover:!text-white">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border !border-[#1D9E75]/20 !bg-[#F0FAF5] !text-[#1D9E75] transition duration-300 group-hover:!bg-[#1D9E75] group-hover:!text-white">
                       <Icon size={21} strokeWidth={2.2} />
                     </div>
                     <span className="font-mono text-[12px] font-bold tracking-[0.12em] !text-[#B4B2A9]">{step.number}</span>
                   </div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] !text-[#1D9E75]">{step.label}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] !text-[#63863D]">{step.label}</p>
                   <h3 className="mt-2 text-[17px] font-extrabold tracking-[-0.02em] !text-[#14231A]">{step.title}</h3>
                   <p className="mt-2 text-[12.5px] font-medium leading-relaxed !text-[#6b6b64]">{step.copy}</p>
-                  <div className="mt-6 h-1 w-10 rounded-full !bg-[#1D9E75]/20 transition-all duration-300 group-hover:w-16 group-hover:!bg-[#1D9E75]" />
+                  <div className="mt-6 h-1 w-10 rounded-full !bg-[#A6B98A]/45 transition-all duration-300 group-hover:w-16 group-hover:!bg-[#7E9E51]" />
                 </article>
               );
             })}
@@ -819,13 +710,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="my-2 !bg-[#FAFAF8] py-16 sm:my-0 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-          <div data-scroll-reveal="up" className="mx-auto mb-10 flex max-w-lg flex-col items-center gap-5 text-center sm:mb-12">
-            <p className="m-0 text-[11px] font-extrabold uppercase tracking-[0.14em] !text-[#1D9E75]">Everything on one record</p>
-            <h2 className="m-0 text-[26px] font-extrabold tracking-[-0.02em] !text-[#14231A] sm:text-[30px] md:text-[34px]">
-              Built for the whole hospital,<br className="hidden sm:block" /> not one department.
-            </h2>
+      <section className="relative overflow-hidden border-b !border-[#E4E6DD] !bg-[#FBFBF7] py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <div data-scroll-reveal="up" className="mb-10 grid gap-5 sm:mb-12 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <p className="mb-4 text-[10px] font-extrabold uppercase tracking-[0.16em] !text-[#63863D]">02 / One connected platform</p>
+              <h2 className="m-0 max-w-[780px] text-[clamp(2rem,4vw,3.55rem)] font-semibold leading-[1.04] tracking-[-0.065em] !text-[#14231A]">
+                Built for the whole hospital,<br className="hidden sm:block" /> not one department.
+              </h2>
+            </div>
+            <p className="max-w-[340px] text-[12.5px] font-medium leading-[1.8] !text-[#687267] lg:pb-1">
+              Clinical work and hospital operations belong in the same picture.
+            </p>
           </div>
 
           <div data-scroll-stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
