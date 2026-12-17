@@ -1,7 +1,8 @@
-import 'dotenv/config';
-import type { CodegenConfig } from '@graphql-codegen/cli';
+import "dotenv/config";
+import type { CodegenConfig } from "@graphql-codegen/cli";
 
-const { NEXT_PUBLIC_GATEWAY_URL = 'http://localhost:8000/graphql' } = process.env;
+const { NEXT_PUBLIC_GATEWAY_URL = "http://localhost:8000/graphql" } =
+  process.env;
 
 const config: CodegenConfig = {
   schema: [
@@ -11,15 +12,15 @@ const config: CodegenConfig = {
       },
     },
   ],
-  documents: ['src/shared/graphql/documents/**/*.graphql'],
+  documents: ["src/shared/graphql/documents/**/*.graphql"],
   generates: {
-    'src/shared/graphql/generated/graphql.ts': {
-      plugins: ['typescript', 'typescript-operations', 'typed-document-node'],
+    "src/shared/graphql/generated/graphql.ts": {
+      plugins: ["typescript", "typescript-operations", "typed-document-node"],
       config: {
         scalars: {
-          DateTime: 'string',
-          Date: 'string',
-          JSON: 'Record<string, unknown>',
+          DateTime: "string",
+          Date: "string",
+          JSON: "Record<string, unknown>",
         },
       },
     },

@@ -103,6 +103,13 @@ export type AssignProcedureStaffInput = {
   staffId: Scalars['ID']['input'];
 };
 
+export type AssignStaffToShiftInput = {
+  notes?: InputMaybe<Scalars['String']['input']>;
+  roleInShift?: InputMaybe<Scalars['String']['input']>;
+  shiftId: Scalars['ID']['input'];
+  staffIds: Array<Scalars['ID']['input']>;
+};
+
 export enum AuditDateFilter {
   Custom = 'CUSTOM',
   ThisMonth = 'THIS_MONTH',
@@ -282,6 +289,16 @@ export enum BloodGroup {
 export type BulkAssignProcedureStaffInput = {
   assignments: Array<AssignProcedureStaffInput>;
   procedureId: Scalars['ID']['input'];
+};
+
+export type CancelShiftAssignmentInput = {
+  assignmentId: Scalars['ID']['input'];
+  reason: Scalars['String']['input'];
+};
+
+export type CancelShiftInput = {
+  reason: Scalars['String']['input'];
+  shiftId: Scalars['ID']['input'];
 };
 
 export type CancelTheatreBookingInput = {
@@ -489,6 +506,28 @@ export type CreatePatientResult = {
   matches?: Maybe<Array<DuplicatePatientMatch>>;
   patient: Patient;
   warning?: Maybe<Scalars['String']['output']>;
+};
+
+export type CreateShiftInput = {
+  endAt: Scalars['String']['input'];
+  leadStaffId?: InputMaybe<Scalars['ID']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  notes?: InputMaybe<Scalars['String']['input']>;
+  shiftTemplateId?: InputMaybe<Scalars['ID']['input']>;
+  staffIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  startAt: Scalars['String']['input'];
+  wardId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type CreateShiftTemplateInput = {
+  code: Scalars['String']['input'];
+  color?: InputMaybe<Scalars['String']['input']>;
+  crossMidnight?: InputMaybe<Scalars['Boolean']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  endTime: Scalars['String']['input'];
+  isActive?: InputMaybe<Scalars['Boolean']['input']>;
+  name: Scalars['String']['input'];
+  startTime: Scalars['String']['input'];
 };
 
 export type CreateStaffInput = {
@@ -1012,6 +1051,16 @@ export type FinancialsResult = {
   total: Scalars['Int']['output'];
 };
 
+export type GenerateShiftRosterInput = {
+  endDate: Scalars['String']['input'];
+  leadStaffId?: InputMaybe<Scalars['ID']['input']>;
+  publish?: InputMaybe<Scalars['Boolean']['input']>;
+  shiftTemplateId: Scalars['ID']['input'];
+  staffIds: Array<Scalars['ID']['input']>;
+  startDate: Scalars['String']['input'];
+  wardId?: InputMaybe<Scalars['ID']['input']>;
+};
+
 export type GlobalBillingCatalogueItem = {
   __typename?: 'GlobalBillingCatalogueItem';
   category?: Maybe<BillingCatalogueCategory>;
@@ -1157,7 +1206,10 @@ export type Mutation = {
   approveBillingAdjustment: BillingAdjustment;
   approveGuestRequest: GuestRequest;
   approveWalletGrant: PatientWalletTransaction;
+  assignStaffToShift: Shift;
   bulkAssignVisitProcedureStaff: Array<ProcedureStaffResult>;
+  cancelShift: Shift;
+  cancelShiftAssignment: ShiftAssignment;
   cancelTheatreBooking: TheatreBooking;
   cancelVisitProcedure: VisitProcedure;
   changeStaffPassword: AuthResponse;
@@ -1165,6 +1217,7 @@ export type Mutation = {
   closeVisit: Visit;
   closeVisitWithValidation: Visit;
   completeLabRequest: LabRequest;
+  completeShift: Shift;
   completeTheatreProcedure: TheatreBooking;
   confirmVisitBalancePayment: VisitBalancePayment;
   confirmVisitCreditRefund: VisitCredit;
@@ -1181,6 +1234,8 @@ export type Mutation = {
   createLabResult: LabResult;
   createOrganization: Organization;
   createPatient: CreatePatientResult;
+  createShift: Shift;
+  createShiftTemplate: ShiftTemplate;
   createStaff: Staff;
   createTheatre: Theatre;
   createTheatreBlock: TheatreBlock;
@@ -1203,13 +1258,16 @@ export type Mutation = {
   createWard: Ward;
   createWardIncident: WardIncident;
   delayTheatreBooking: TheatreBooking;
+  endShift: Shift;
   failVisitBalancePayment: VisitBalancePayment;
   failVisitCreditRefund: VisitCredit;
   failVisitPayment: VisitPayment;
   failWalletTopUp: PatientWalletTransaction;
+  generateShiftRoster: Array<Shift>;
   generateVisitInvoice: VisitInvoice;
   issueVisitInvoice: VisitInvoice;
   logout: Scalars['Boolean']['output'];
+  publishShift: Shift;
   reallocateTheatreBooking: TheatreBooking;
   reconcileVisit: Visit;
   refreshToken: AuthResponse;
@@ -1230,6 +1288,7 @@ export type Mutation = {
   setOrganizationFeatureFlag: OrganizationFeatureFlagEvent;
   staffLogin: LoginAuthResponse;
   startLabRequest: LabRequest;
+  startShift: Shift;
   startTheatreProcedure: TheatreBooking;
   syncChargeDomainMapping: Array<ChargeDomainCatalogMapping>;
   syncTheatreAvailability: Array<TheatreAvailability>;
@@ -1243,6 +1302,9 @@ export type Mutation = {
   updateOrganizationStatus: Organization;
   updatePatient: Patient;
   updatePatientStatus: Patient;
+  updateShift: Shift;
+  updateShiftAssignment: ShiftAssignment;
+  updateShiftTemplate: ShiftTemplate;
   updateStaff: Staff;
   updateStaffPassword: Scalars['Boolean']['output'];
   updateStaffRoles: Staff;
@@ -1292,8 +1354,23 @@ export type MutationApproveWalletGrantArgs = {
 };
 
 
+export type MutationAssignStaffToShiftArgs = {
+  data: AssignStaffToShiftInput;
+};
+
+
 export type MutationBulkAssignVisitProcedureStaffArgs = {
   data: BulkAssignProcedureStaffInput;
+};
+
+
+export type MutationCancelShiftArgs = {
+  data: CancelShiftInput;
+};
+
+
+export type MutationCancelShiftAssignmentArgs = {
+  data: CancelShiftAssignmentInput;
 };
 
 
@@ -1330,6 +1407,11 @@ export type MutationCloseVisitWithValidationArgs = {
 
 export type MutationCompleteLabRequestArgs = {
   labRequestId: Scalars['ID']['input'];
+};
+
+
+export type MutationCompleteShiftArgs = {
+  data: ShiftIdInput;
 };
 
 
@@ -1411,6 +1493,16 @@ export type MutationCreateOrganizationArgs = {
 
 export type MutationCreatePatientArgs = {
   data: CreatePatientInput;
+};
+
+
+export type MutationCreateShiftArgs = {
+  data: CreateShiftInput;
+};
+
+
+export type MutationCreateShiftTemplateArgs = {
+  data: CreateShiftTemplateInput;
 };
 
 
@@ -1524,6 +1616,11 @@ export type MutationDelayTheatreBookingArgs = {
 };
 
 
+export type MutationEndShiftArgs = {
+  data: ShiftIdInput;
+};
+
+
 export type MutationFailVisitBalancePaymentArgs = {
   id: Scalars['ID']['input'];
   reason: Scalars['String']['input'];
@@ -1548,6 +1645,11 @@ export type MutationFailWalletTopUpArgs = {
 };
 
 
+export type MutationGenerateShiftRosterArgs = {
+  data: GenerateShiftRosterInput;
+};
+
+
 export type MutationGenerateVisitInvoiceArgs = {
   visitId: Scalars['ID']['input'];
 };
@@ -1555,6 +1657,11 @@ export type MutationGenerateVisitInvoiceArgs = {
 
 export type MutationIssueVisitInvoiceArgs = {
   invoiceId: Scalars['ID']['input'];
+};
+
+
+export type MutationPublishShiftArgs = {
+  data: ShiftIdInput;
 };
 
 
@@ -1655,6 +1762,11 @@ export type MutationStartLabRequestArgs = {
 };
 
 
+export type MutationStartShiftArgs = {
+  data: ShiftIdInput;
+};
+
+
 export type MutationStartTheatreProcedureArgs = {
   data: StartTheatreProcedureInput;
 };
@@ -1718,6 +1830,21 @@ export type MutationUpdatePatientArgs = {
 
 export type MutationUpdatePatientStatusArgs = {
   data: UpdatePatientStatusInput;
+};
+
+
+export type MutationUpdateShiftArgs = {
+  data: UpdateShiftInput;
+};
+
+
+export type MutationUpdateShiftAssignmentArgs = {
+  data: UpdateShiftAssignmentInput;
+};
+
+
+export type MutationUpdateShiftTemplateArgs = {
+  data: UpdateShiftTemplateInput;
 };
 
 
@@ -2076,6 +2203,10 @@ export type Query = {
   patientWalletTransactions: Array<PatientWalletTransaction>;
   patientWalletTransactionsPaginated: PatientWalletTransactionPaginationResult;
   patients: PatientPaginationResult;
+  shiftById: Shift;
+  shiftTemplateById: ShiftTemplate;
+  shiftTemplates: ShiftTemplatePaginationResult;
+  shifts: ShiftPaginationResult;
   staffById: Staff;
   staffByRole: Array<Staff>;
   staffs: PaginatedStaff;
@@ -2306,6 +2437,26 @@ export type QueryPatientWalletTransactionsPaginatedArgs = {
 
 export type QueryPatientsArgs = {
   pagination: PatientPaginationInput;
+};
+
+
+export type QueryShiftByIdArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryShiftTemplateByIdArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryShiftTemplatesArgs = {
+  pagination: ShiftTemplatePaginationInput;
+};
+
+
+export type QueryShiftsArgs = {
+  pagination: ShiftPaginationInput;
 };
 
 
@@ -2575,6 +2726,126 @@ export type ResolveTheatreBlockInput = {
   resolutionReason?: InputMaybe<Scalars['String']['input']>;
   status: TheatreBlockStatus;
   theatreBlockId: Scalars['ID']['input'];
+};
+
+export type Shift = {
+  __typename?: 'Shift';
+  actualEndedAt?: Maybe<Scalars['DateTime']['output']>;
+  actualStartedAt?: Maybe<Scalars['DateTime']['output']>;
+  assignments: Array<ShiftAssignment>;
+  cancellationReason?: Maybe<Scalars['String']['output']>;
+  cancelledAt?: Maybe<Scalars['DateTime']['output']>;
+  createdAt: Scalars['DateTime']['output'];
+  createdBy: Staff;
+  createdByStaffId: Scalars['ID']['output'];
+  endAt: Scalars['DateTime']['output'];
+  id: Scalars['ID']['output'];
+  leadStaff?: Maybe<Staff>;
+  leadStaffId?: Maybe<Scalars['ID']['output']>;
+  name?: Maybe<Scalars['String']['output']>;
+  notes?: Maybe<Scalars['String']['output']>;
+  organization: Organization;
+  organizationId: Scalars['ID']['output'];
+  publishedAt?: Maybe<Scalars['DateTime']['output']>;
+  shiftTemplate?: Maybe<ShiftTemplate>;
+  shiftTemplateId?: Maybe<Scalars['ID']['output']>;
+  startAt: Scalars['DateTime']['output'];
+  status: ShiftStatus;
+  updatedAt: Scalars['DateTime']['output'];
+  ward?: Maybe<Ward>;
+  wardId?: Maybe<Scalars['ID']['output']>;
+};
+
+export type ShiftAssignment = {
+  __typename?: 'ShiftAssignment';
+  assignedBy: Staff;
+  assignedByStaffId: Scalars['ID']['output'];
+  cancellationReason?: Maybe<Scalars['String']['output']>;
+  cancelledAt?: Maybe<Scalars['DateTime']['output']>;
+  cancelledBy?: Maybe<Staff>;
+  cancelledByStaffId?: Maybe<Scalars['ID']['output']>;
+  createdAt: Scalars['DateTime']['output'];
+  id: Scalars['ID']['output'];
+  notes?: Maybe<Scalars['String']['output']>;
+  roleInShift?: Maybe<Scalars['String']['output']>;
+  shift: Shift;
+  shiftId: Scalars['ID']['output'];
+  staff: Staff;
+  staffId: Scalars['ID']['output'];
+  status: ShiftAssignmentStatus;
+  updatedAt: Scalars['DateTime']['output'];
+};
+
+export enum ShiftAssignmentStatus {
+  Cancelled = 'CANCELLED',
+  Completed = 'COMPLETED',
+  Covering = 'COVERING',
+  Scheduled = 'SCHEDULED'
+}
+
+export type ShiftIdInput = {
+  shiftId: Scalars['ID']['input'];
+};
+
+export type ShiftPaginationInput = {
+  from?: InputMaybe<Scalars['String']['input']>;
+  limit: Scalars['Int']['input'];
+  page: Scalars['Int']['input'];
+  staffId?: InputMaybe<Scalars['ID']['input']>;
+  status?: InputMaybe<ShiftStatus>;
+  to?: InputMaybe<Scalars['String']['input']>;
+  wardId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type ShiftPaginationResult = {
+  __typename?: 'ShiftPaginationResult';
+  items: Array<Shift>;
+  page: Scalars['Int']['output'];
+  pageCount: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export enum ShiftStatus {
+  Active = 'ACTIVE',
+  Cancelled = 'CANCELLED',
+  Completed = 'COMPLETED',
+  Draft = 'DRAFT',
+  Ending = 'ENDING',
+  Published = 'PUBLISHED'
+}
+
+export type ShiftTemplate = {
+  __typename?: 'ShiftTemplate';
+  code: Scalars['String']['output'];
+  color?: Maybe<Scalars['String']['output']>;
+  createdAt: Scalars['DateTime']['output'];
+  createdBy: Staff;
+  createdByStaffId: Scalars['ID']['output'];
+  crossMidnight: Scalars['Boolean']['output'];
+  description?: Maybe<Scalars['String']['output']>;
+  endTime: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  isActive: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  organization: Organization;
+  organizationId: Scalars['ID']['output'];
+  startTime: Scalars['String']['output'];
+  updatedAt: Scalars['DateTime']['output'];
+};
+
+export type ShiftTemplatePaginationInput = {
+  isActive?: InputMaybe<Scalars['Boolean']['input']>;
+  limit: Scalars['Int']['input'];
+  page: Scalars['Int']['input'];
+  search?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ShiftTemplatePaginationResult = {
+  __typename?: 'ShiftTemplatePaginationResult';
+  items: Array<ShiftTemplate>;
+  page: Scalars['Int']['output'];
+  pageCount: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
 };
 
 export type Staff = {
@@ -2949,6 +3220,36 @@ export type UpdatePatientStatusInput = {
 export type UpdateProcedureStaffInput = {
   assignments: Array<AssignProcedureStaffInput>;
   procedureId: Scalars['ID']['input'];
+};
+
+export type UpdateShiftAssignmentInput = {
+  assignmentId: Scalars['ID']['input'];
+  notes?: InputMaybe<Scalars['String']['input']>;
+  roleInShift?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<ShiftAssignmentStatus>;
+};
+
+export type UpdateShiftInput = {
+  endAt?: InputMaybe<Scalars['String']['input']>;
+  leadStaffId?: InputMaybe<Scalars['ID']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  notes?: InputMaybe<Scalars['String']['input']>;
+  shiftId: Scalars['ID']['input'];
+  shiftTemplateId?: InputMaybe<Scalars['ID']['input']>;
+  startAt?: InputMaybe<Scalars['String']['input']>;
+  wardId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type UpdateShiftTemplateInput = {
+  code?: InputMaybe<Scalars['String']['input']>;
+  color?: InputMaybe<Scalars['String']['input']>;
+  crossMidnight?: InputMaybe<Scalars['Boolean']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  endTime?: InputMaybe<Scalars['String']['input']>;
+  isActive?: InputMaybe<Scalars['Boolean']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  shiftTemplateId: Scalars['ID']['input'];
+  startTime?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type UpdateStaffInput = {
@@ -5174,6 +5475,76 @@ export type GetVisitBillingPageQueryVariables = Exact<{
 
 export type GetVisitBillingPageQuery = { __typename?: 'Query', visitCreditBalance: number, visit: { __typename?: 'Visit', id: string, visitType: VisitType, status: VisitStatus, visitDateTime: string, closedAt?: string | null, patientId: string, attendingStaffId?: string | null, patient: { __typename?: 'Patient', id: string, fullName?: string | null, email?: string | null, phoneNumber?: string | null } }, visitChargeSummary: { __typename?: 'VisitChargeSummary', total: number, lockedCharges: Array<{ __typename?: 'VisitCharge', id: string, visitId: string, chargeCatalogId?: string | null, chargeName: string, description?: string | null, quantity: number, unitPrice: number, totalAmount?: number | null, overrideReason?: string | null, status: VisitChargeStatus, chargeType: VisitChargeType, billingType?: BillingType | null, chargeDomain?: ChargeDomain | null, organizationId: string, notes?: string | null, chargeCatalog?: { __typename?: 'ChargeCatalog', id: string, name: string } | null, createdBy: { __typename?: 'Staff', id: string, userCode: number, fullName: string } }>, editableCharges: Array<{ __typename?: 'VisitCharge', id: string, visitId: string, chargeCatalogId?: string | null, chargeName: string, description?: string | null, quantity: number, unitPrice: number, totalAmount?: number | null, overrideReason?: string | null, status: VisitChargeStatus, chargeType: VisitChargeType, billingType?: BillingType | null, chargeDomain?: ChargeDomain | null, organizationId: string, notes?: string | null, chargeCatalog?: { __typename?: 'ChargeCatalog', id: string, name: string } | null, createdBy: { __typename?: 'Staff', id: string, userCode: number, fullName: string } }> }, unbilledPrescriptions: Array<{ __typename?: 'VisitPrescription', id: string, visitId: string, drug: string, dose?: string | null, route?: string | null, frequency?: string | null, isProvidedInHouse: boolean, startDate?: string | null, endDate?: string | null, notes?: string | null, prescribingDoctorId: string, createdAt: string, updatedAt: string, visitCharge?: { __typename?: 'VisitCharge', id: string } | null, prescribingDoctor: { __typename?: 'Staff', id: string, userCode: number, fullName: string } }>, billingAdjustments: Array<{ __typename?: 'BillingAdjustment', id: string, visitId: string, invoiceId?: string | null, visitChargeId?: string | null, appliedOn: AdjustmentAppliedOn, type: AdjustmentType, method: AdjustmentMethod, value?: number | null, amount?: number | null, currency: string, reason: string, notes?: string | null, status: AdjustmentStatus, direction?: AdjustmentDirection | null, reversesAdjustmentId?: string | null, requestedByStaffId: string, approvedByStaffId?: string | null, appliedAt?: string | null, organizationId: string, reversesAdjustment?: { __typename?: 'BillingAdjustment', id: string, type: AdjustmentType, method: AdjustmentMethod, value?: number | null, amount?: number | null, direction?: AdjustmentDirection | null } | null, chargeLinks?: Array<{ __typename?: 'BillingAdjustmentCharge', id: string, visitCharge: { __typename?: 'VisitCharge', id: string, chargeName: string, totalAmount?: number | null } }> | null }>, latestVisitInvoice?: { __typename?: 'VisitInvoice', id: string, visitId: string, invoiceNumber: string, status: VisitInvoiceStatus, subtotal: number, discountTotal: number, totalPayable: number, totalPaid?: number | null, outstandingBalance?: number | null, issuedAt?: string | null, lockedAt?: string | null, organizationId: string } | null, visitInvoices: Array<{ __typename?: 'VisitInvoice', id: string, visitId: string, invoiceNumber: string, status: VisitInvoiceStatus, subtotal: number, discountTotal: number, totalPayable: number, totalPaid?: number | null, outstandingBalance?: number | null, issuedAt?: string | null, lockedAt?: string | null, organizationId: string }>, visitPayments: Array<{ __typename?: 'VisitPayment', id: string, visitId: string, invoiceId?: string | null, organizationId: string, amountPaid: number, currency: string, paymentMethod: PaymentMethod, status: PaymentStatus, paidAt: string, confirmedAt?: string | null, receivedByStaffId: string, reference?: string | null, notes?: string | null, allocations: Array<{ __typename?: 'VisitPaymentAllocation', id: string, amountAllocated: number, visitCharge: { __typename?: 'VisitCharge', id: string, chargeName: string, totalAmount?: number | null, status: VisitChargeStatus } }> }>, visitCredits: Array<{ __typename?: 'VisitCredit', id: string, visitId: string, amount: number, method: CreditResolutionMethod, reason: string, notes?: string | null, status: CreditRefundStatus, processedByStaffId: string, createdAt: string, confirmedAt?: string | null, organizationId: string, visitChargeId?: string | null, visit: { __typename?: 'Visit', id: string, visitType: VisitType, visitDateTime: string, patient: { __typename?: 'Patient', id: string, fullName?: string | null, dateOfBirth?: string | null, gender: string } }, visitCharge?: { __typename?: 'VisitCharge', id: string, chargeName: string } | null }> };
 
+export type ShiftManagementLookupsQueryVariables = Exact<{
+  templatePagination: ShiftTemplatePaginationInput;
+}>;
+
+
+export type ShiftManagementLookupsQuery = { __typename?: 'Query', shiftTemplates: { __typename?: 'ShiftTemplatePaginationResult', total: number, page: number, pageCount: number, items: Array<{ __typename?: 'ShiftTemplate', id: string, name: string, code: string, description?: string | null, startTime: string, endTime: string, crossMidnight: boolean, color?: string | null, isActive: boolean }> } };
+
+export type ShiftManagementShiftsQueryVariables = Exact<{
+  pagination: ShiftPaginationInput;
+}>;
+
+
+export type ShiftManagementShiftsQuery = { __typename?: 'Query', shifts: { __typename?: 'ShiftPaginationResult', total: number, page: number, pageCount: number, items: Array<{ __typename?: 'Shift', id: string, name?: string | null, startAt: string, endAt: string, status: ShiftStatus, cancellationReason?: string | null, ward?: { __typename?: 'Ward', id: string, name: string, code?: string | null, department: WardDepartment } | null, leadStaff?: { __typename?: 'Staff', id: string, fullName: string, email: string, roles: Array<StaffRole>, status: StaffStatus } | null, shiftTemplate?: { __typename?: 'ShiftTemplate', id: string, name: string, code: string, startTime: string, endTime: string, crossMidnight: boolean } | null, assignments: Array<{ __typename?: 'ShiftAssignment', id: string, staffId: string, roleInShift?: string | null, status: ShiftAssignmentStatus, staff: { __typename?: 'Staff', id: string, fullName: string, email: string, roles: Array<StaffRole>, status: StaffStatus } }> }> } };
+
+export type CreateShiftTemplateMutationVariables = Exact<{
+  data: CreateShiftTemplateInput;
+}>;
+
+
+export type CreateShiftTemplateMutation = { __typename?: 'Mutation', createShiftTemplate: { __typename?: 'ShiftTemplate', id: string, name: string, code: string, startTime: string, endTime: string, crossMidnight: boolean, isActive: boolean } };
+
+export type GenerateShiftRosterMutationVariables = Exact<{
+  data: GenerateShiftRosterInput;
+}>;
+
+
+export type GenerateShiftRosterMutation = { __typename?: 'Mutation', generateShiftRoster: Array<{ __typename?: 'Shift', id: string, name?: string | null, startAt: string, endAt: string, status: ShiftStatus }> };
+
+export type PublishShiftMutationVariables = Exact<{
+  data: ShiftIdInput;
+}>;
+
+
+export type PublishShiftMutation = { __typename?: 'Mutation', publishShift: { __typename?: 'Shift', id: string, status: ShiftStatus } };
+
+export type StartShiftMutationVariables = Exact<{
+  data: ShiftIdInput;
+}>;
+
+
+export type StartShiftMutation = { __typename?: 'Mutation', startShift: { __typename?: 'Shift', id: string, status: ShiftStatus } };
+
+export type EndShiftMutationVariables = Exact<{
+  data: ShiftIdInput;
+}>;
+
+
+export type EndShiftMutation = { __typename?: 'Mutation', endShift: { __typename?: 'Shift', id: string, status: ShiftStatus } };
+
+export type CompleteShiftMutationVariables = Exact<{
+  data: ShiftIdInput;
+}>;
+
+
+export type CompleteShiftMutation = { __typename?: 'Mutation', completeShift: { __typename?: 'Shift', id: string, status: ShiftStatus } };
+
+export type CancelShiftMutationVariables = Exact<{
+  data: CancelShiftInput;
+}>;
+
+
+export type CancelShiftMutation = { __typename?: 'Mutation', cancelShift: { __typename?: 'Shift', id: string, status: ShiftStatus, cancellationReason?: string | null } };
+
+export type AssignStaffToShiftMutationVariables = Exact<{
+  data: AssignStaffToShiftInput;
+}>;
+
+
+export type AssignStaffToShiftMutation = { __typename?: 'Mutation', assignStaffToShift: { __typename?: 'Shift', id: string, assignments: Array<{ __typename?: 'ShiftAssignment', id: string, staffId: string, roleInShift?: string | null, status: ShiftAssignmentStatus }> } };
+
 
 export const StaffLoginDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"StaffLogin"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"input"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"StaffLoginInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"staffLogin"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"input"},"value":{"kind":"Variable","name":{"kind":"Name","value":"input"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"accessToken"}},{"kind":"Field","name":{"kind":"Name","value":"refreshToken"}}]}}]}}]} as unknown as DocumentNode<StaffLoginMutation, StaffLoginMutationVariables>;
 export const RefreshTokenDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"RefreshToken"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"refreshToken"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"accessToken"}},{"kind":"Field","name":{"kind":"Name","value":"refreshToken"}}]}}]}}]} as unknown as DocumentNode<RefreshTokenMutation, RefreshTokenMutationVariables>;
@@ -5372,3 +5743,13 @@ export const DashboardOverviewDocument = {"kind":"Document","definitions":[{"kin
 export const FinancialsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Financials"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"input"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"FinancialsInput"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"financials"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"input"},"value":{"kind":"Variable","name":{"kind":"Name","value":"input"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"direction"}},{"kind":"Field","name":{"kind":"Name","value":"amount"}},{"kind":"Field","name":{"kind":"Name","value":"currency"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"occurredAt"}},{"kind":"Field","name":{"kind":"Name","value":"patientId"}},{"kind":"Field","name":{"kind":"Name","value":"patientName"}},{"kind":"Field","name":{"kind":"Name","value":"visitId"}},{"kind":"Field","name":{"kind":"Name","value":"invoiceId"}},{"kind":"Field","name":{"kind":"Name","value":"invoiceNumber"}},{"kind":"Field","name":{"kind":"Name","value":"paymentMethod"}},{"kind":"Field","name":{"kind":"Name","value":"reference"}},{"kind":"Field","name":{"kind":"Name","value":"reason"}},{"kind":"Field","name":{"kind":"Name","value":"notes"}},{"kind":"Field","name":{"kind":"Name","value":"staffId"}},{"kind":"Field","name":{"kind":"Name","value":"staffName"}}]}},{"kind":"Field","name":{"kind":"Name","value":"total"}},{"kind":"Field","name":{"kind":"Name","value":"page"}},{"kind":"Field","name":{"kind":"Name","value":"pageCount"}},{"kind":"Field","name":{"kind":"Name","value":"summary"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"grossBilled"}},{"kind":"Field","name":{"kind":"Name","value":"grossCollected"}},{"kind":"Field","name":{"kind":"Name","value":"paymentsReceived"}},{"kind":"Field","name":{"kind":"Name","value":"outstandingBalance"}},{"kind":"Field","name":{"kind":"Name","value":"creditsCreated"}},{"kind":"Field","name":{"kind":"Name","value":"adjustmentsTotal"}},{"kind":"Field","name":{"kind":"Name","value":"unissuedBillableValue"}},{"kind":"Field","name":{"kind":"Name","value":"transactionCount"}}]}}]}}]}}]} as unknown as DocumentNode<FinancialsQuery, FinancialsQueryVariables>;
 export const FinancialTransactionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"FinancialTransaction"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"type"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"FinancialTransactionType"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"financialTransaction"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}},{"kind":"Argument","name":{"kind":"Name","value":"type"},"value":{"kind":"Variable","name":{"kind":"Name","value":"type"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"direction"}},{"kind":"Field","name":{"kind":"Name","value":"amount"}},{"kind":"Field","name":{"kind":"Name","value":"currency"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"occurredAt"}},{"kind":"Field","name":{"kind":"Name","value":"patientId"}},{"kind":"Field","name":{"kind":"Name","value":"patientName"}},{"kind":"Field","name":{"kind":"Name","value":"visitId"}},{"kind":"Field","name":{"kind":"Name","value":"invoiceId"}},{"kind":"Field","name":{"kind":"Name","value":"invoiceNumber"}},{"kind":"Field","name":{"kind":"Name","value":"paymentMethod"}},{"kind":"Field","name":{"kind":"Name","value":"reference"}},{"kind":"Field","name":{"kind":"Name","value":"reason"}},{"kind":"Field","name":{"kind":"Name","value":"notes"}},{"kind":"Field","name":{"kind":"Name","value":"staffId"}},{"kind":"Field","name":{"kind":"Name","value":"staffName"}}]}}]}}]} as unknown as DocumentNode<FinancialTransactionQuery, FinancialTransactionQueryVariables>;
 export const GetVisitBillingPageDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetVisitBillingPage"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"visitId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"visit"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"visitType"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"visitDateTime"}},{"kind":"Field","name":{"kind":"Name","value":"closedAt"}},{"kind":"Field","name":{"kind":"Name","value":"patient"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"fullName"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"phoneNumber"}}]}},{"kind":"Field","name":{"kind":"Name","value":"patientId"}},{"kind":"Field","name":{"kind":"Name","value":"attendingStaffId"}}]}},{"kind":"Field","name":{"kind":"Name","value":"visitChargeSummary"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"visitId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"visitId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"total"}},{"kind":"Field","name":{"kind":"Name","value":"lockedCharges"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"visitId"}},{"kind":"Field","name":{"kind":"Name","value":"chargeCatalogId"}},{"kind":"Field","name":{"kind":"Name","value":"chargeName"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"quantity"}},{"kind":"Field","name":{"kind":"Name","value":"unitPrice"}},{"kind":"Field","name":{"kind":"Name","value":"totalAmount"}},{"kind":"Field","name":{"kind":"Name","value":"overrideReason"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"chargeType"}},{"kind":"Field","name":{"kind":"Name","value":"billingType"}},{"kind":"Field","name":{"kind":"Name","value":"chargeDomain"}},{"kind":"Field","name":{"kind":"Name","value":"organizationId"}},{"kind":"Field","name":{"kind":"Name","value":"notes"}},{"kind":"Field","name":{"kind":"Name","value":"chargeCatalog"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}}]}},{"kind":"Field","name":{"kind":"Name","value":"createdBy"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"userCode"}},{"kind":"Field","name":{"kind":"Name","value":"fullName"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"editableCharges"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"visitId"}},{"kind":"Field","name":{"kind":"Name","value":"chargeCatalogId"}},{"kind":"Field","name":{"kind":"Name","value":"chargeName"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"quantity"}},{"kind":"Field","name":{"kind":"Name","value":"unitPrice"}},{"kind":"Field","name":{"kind":"Name","value":"totalAmount"}},{"kind":"Field","name":{"kind":"Name","value":"overrideReason"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"chargeType"}},{"kind":"Field","name":{"kind":"Name","value":"billingType"}},{"kind":"Field","name":{"kind":"Name","value":"chargeDomain"}},{"kind":"Field","name":{"kind":"Name","value":"organizationId"}},{"kind":"Field","name":{"kind":"Name","value":"notes"}},{"kind":"Field","name":{"kind":"Name","value":"chargeCatalog"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}}]}},{"kind":"Field","name":{"kind":"Name","value":"createdBy"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"userCode"}},{"kind":"Field","name":{"kind":"Name","value":"fullName"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"unbilledPrescriptions"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"visitId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"visitId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"visitId"}},{"kind":"Field","name":{"kind":"Name","value":"drug"}},{"kind":"Field","name":{"kind":"Name","value":"dose"}},{"kind":"Field","name":{"kind":"Name","value":"route"}},{"kind":"Field","name":{"kind":"Name","value":"frequency"}},{"kind":"Field","name":{"kind":"Name","value":"isProvidedInHouse"}},{"kind":"Field","name":{"kind":"Name","value":"startDate"}},{"kind":"Field","name":{"kind":"Name","value":"endDate"}},{"kind":"Field","name":{"kind":"Name","value":"notes"}},{"kind":"Field","name":{"kind":"Name","value":"prescribingDoctorId"}},{"kind":"Field","name":{"kind":"Name","value":"createdAt"}},{"kind":"Field","name":{"kind":"Name","value":"updatedAt"}},{"kind":"Field","name":{"kind":"Name","value":"visitCharge"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}},{"kind":"Field","name":{"kind":"Name","value":"prescribingDoctor"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"userCode"}},{"kind":"Field","name":{"kind":"Name","value":"fullName"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"billingAdjustments"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"visitId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"visitId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"visitId"}},{"kind":"Field","name":{"kind":"Name","value":"invoiceId"}},{"kind":"Field","name":{"kind":"Name","value":"visitChargeId"}},{"kind":"Field","name":{"kind":"Name","value":"appliedOn"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"method"}},{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"amount"}},{"kind":"Field","name":{"kind":"Name","value":"currency"}},{"kind":"Field","name":{"kind":"Name","value":"reason"}},{"kind":"Field","name":{"kind":"Name","value":"notes"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"direction"}},{"kind":"Field","name":{"kind":"Name","value":"reversesAdjustmentId"}},{"kind":"Field","name":{"kind":"Name","value":"requestedByStaffId"}},{"kind":"Field","name":{"kind":"Name","value":"approvedByStaffId"}},{"kind":"Field","name":{"kind":"Name","value":"appliedAt"}},{"kind":"Field","name":{"kind":"Name","value":"organizationId"}},{"kind":"Field","name":{"kind":"Name","value":"reversesAdjustment"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"type"}},{"kind":"Field","name":{"kind":"Name","value":"method"}},{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"amount"}},{"kind":"Field","name":{"kind":"Name","value":"direction"}}]}},{"kind":"Field","name":{"kind":"Name","value":"chargeLinks"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"visitCharge"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"chargeName"}},{"kind":"Field","name":{"kind":"Name","value":"totalAmount"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"latestVisitInvoice"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"visitId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"visitId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"visitId"}},{"kind":"Field","name":{"kind":"Name","value":"invoiceNumber"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"subtotal"}},{"kind":"Field","name":{"kind":"Name","value":"discountTotal"}},{"kind":"Field","name":{"kind":"Name","value":"totalPayable"}},{"kind":"Field","name":{"kind":"Name","value":"totalPaid"}},{"kind":"Field","name":{"kind":"Name","value":"outstandingBalance"}},{"kind":"Field","name":{"kind":"Name","value":"issuedAt"}},{"kind":"Field","name":{"kind":"Name","value":"lockedAt"}},{"kind":"Field","name":{"kind":"Name","value":"organizationId"}}]}},{"kind":"Field","name":{"kind":"Name","value":"visitInvoices"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"visitId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"visitId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"visitId"}},{"kind":"Field","name":{"kind":"Name","value":"invoiceNumber"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"subtotal"}},{"kind":"Field","name":{"kind":"Name","value":"discountTotal"}},{"kind":"Field","name":{"kind":"Name","value":"totalPayable"}},{"kind":"Field","name":{"kind":"Name","value":"totalPaid"}},{"kind":"Field","name":{"kind":"Name","value":"outstandingBalance"}},{"kind":"Field","name":{"kind":"Name","value":"issuedAt"}},{"kind":"Field","name":{"kind":"Name","value":"lockedAt"}},{"kind":"Field","name":{"kind":"Name","value":"organizationId"}}]}},{"kind":"Field","name":{"kind":"Name","value":"visitPayments"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"visitId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"visitId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"visitId"}},{"kind":"Field","name":{"kind":"Name","value":"invoiceId"}},{"kind":"Field","name":{"kind":"Name","value":"organizationId"}},{"kind":"Field","name":{"kind":"Name","value":"amountPaid"}},{"kind":"Field","name":{"kind":"Name","value":"currency"}},{"kind":"Field","name":{"kind":"Name","value":"paymentMethod"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"paidAt"}},{"kind":"Field","name":{"kind":"Name","value":"confirmedAt"}},{"kind":"Field","name":{"kind":"Name","value":"receivedByStaffId"}},{"kind":"Field","name":{"kind":"Name","value":"reference"}},{"kind":"Field","name":{"kind":"Name","value":"notes"}},{"kind":"Field","name":{"kind":"Name","value":"allocations"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"amountAllocated"}},{"kind":"Field","name":{"kind":"Name","value":"visitCharge"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"chargeName"}},{"kind":"Field","name":{"kind":"Name","value":"totalAmount"}},{"kind":"Field","name":{"kind":"Name","value":"status"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"visitCredits"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"visitId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"visitId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"visitId"}},{"kind":"Field","name":{"kind":"Name","value":"amount"}},{"kind":"Field","name":{"kind":"Name","value":"method"}},{"kind":"Field","name":{"kind":"Name","value":"reason"}},{"kind":"Field","name":{"kind":"Name","value":"notes"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"processedByStaffId"}},{"kind":"Field","name":{"kind":"Name","value":"createdAt"}},{"kind":"Field","name":{"kind":"Name","value":"confirmedAt"}},{"kind":"Field","name":{"kind":"Name","value":"organizationId"}},{"kind":"Field","name":{"kind":"Name","value":"visit"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"visitType"}},{"kind":"Field","name":{"kind":"Name","value":"visitDateTime"}},{"kind":"Field","name":{"kind":"Name","value":"patient"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"fullName"}},{"kind":"Field","name":{"kind":"Name","value":"dateOfBirth"}},{"kind":"Field","name":{"kind":"Name","value":"gender"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"visitCharge"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"chargeName"}}]}},{"kind":"Field","name":{"kind":"Name","value":"visitChargeId"}}]}},{"kind":"Field","name":{"kind":"Name","value":"visitCreditBalance"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"visitId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"visitId"}}}]}]}}]} as unknown as DocumentNode<GetVisitBillingPageQuery, GetVisitBillingPageQueryVariables>;
+export const ShiftManagementLookupsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ShiftManagementLookups"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"templatePagination"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ShiftTemplatePaginationInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"shiftTemplates"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"templatePagination"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"code"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"startTime"}},{"kind":"Field","name":{"kind":"Name","value":"endTime"}},{"kind":"Field","name":{"kind":"Name","value":"crossMidnight"}},{"kind":"Field","name":{"kind":"Name","value":"color"}},{"kind":"Field","name":{"kind":"Name","value":"isActive"}}]}},{"kind":"Field","name":{"kind":"Name","value":"total"}},{"kind":"Field","name":{"kind":"Name","value":"page"}},{"kind":"Field","name":{"kind":"Name","value":"pageCount"}}]}}]}}]} as unknown as DocumentNode<ShiftManagementLookupsQuery, ShiftManagementLookupsQueryVariables>;
+export const ShiftManagementShiftsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ShiftManagementShifts"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ShiftPaginationInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"shifts"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"startAt"}},{"kind":"Field","name":{"kind":"Name","value":"endAt"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"cancellationReason"}},{"kind":"Field","name":{"kind":"Name","value":"ward"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"code"}},{"kind":"Field","name":{"kind":"Name","value":"department"}}]}},{"kind":"Field","name":{"kind":"Name","value":"leadStaff"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"fullName"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"roles"}},{"kind":"Field","name":{"kind":"Name","value":"status"}}]}},{"kind":"Field","name":{"kind":"Name","value":"shiftTemplate"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"code"}},{"kind":"Field","name":{"kind":"Name","value":"startTime"}},{"kind":"Field","name":{"kind":"Name","value":"endTime"}},{"kind":"Field","name":{"kind":"Name","value":"crossMidnight"}}]}},{"kind":"Field","name":{"kind":"Name","value":"assignments"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"staffId"}},{"kind":"Field","name":{"kind":"Name","value":"roleInShift"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"staff"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"fullName"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"roles"}},{"kind":"Field","name":{"kind":"Name","value":"status"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"total"}},{"kind":"Field","name":{"kind":"Name","value":"page"}},{"kind":"Field","name":{"kind":"Name","value":"pageCount"}}]}}]}}]} as unknown as DocumentNode<ShiftManagementShiftsQuery, ShiftManagementShiftsQueryVariables>;
+export const CreateShiftTemplateDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateShiftTemplate"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"data"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"CreateShiftTemplateInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createShiftTemplate"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"data"},"value":{"kind":"Variable","name":{"kind":"Name","value":"data"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"code"}},{"kind":"Field","name":{"kind":"Name","value":"startTime"}},{"kind":"Field","name":{"kind":"Name","value":"endTime"}},{"kind":"Field","name":{"kind":"Name","value":"crossMidnight"}},{"kind":"Field","name":{"kind":"Name","value":"isActive"}}]}}]}}]} as unknown as DocumentNode<CreateShiftTemplateMutation, CreateShiftTemplateMutationVariables>;
+export const GenerateShiftRosterDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"GenerateShiftRoster"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"data"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"GenerateShiftRosterInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"generateShiftRoster"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"data"},"value":{"kind":"Variable","name":{"kind":"Name","value":"data"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"startAt"}},{"kind":"Field","name":{"kind":"Name","value":"endAt"}},{"kind":"Field","name":{"kind":"Name","value":"status"}}]}}]}}]} as unknown as DocumentNode<GenerateShiftRosterMutation, GenerateShiftRosterMutationVariables>;
+export const PublishShiftDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"PublishShift"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"data"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ShiftIdInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"publishShift"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"data"},"value":{"kind":"Variable","name":{"kind":"Name","value":"data"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"status"}}]}}]}}]} as unknown as DocumentNode<PublishShiftMutation, PublishShiftMutationVariables>;
+export const StartShiftDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"StartShift"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"data"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ShiftIdInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"startShift"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"data"},"value":{"kind":"Variable","name":{"kind":"Name","value":"data"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"status"}}]}}]}}]} as unknown as DocumentNode<StartShiftMutation, StartShiftMutationVariables>;
+export const EndShiftDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"EndShift"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"data"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ShiftIdInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"endShift"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"data"},"value":{"kind":"Variable","name":{"kind":"Name","value":"data"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"status"}}]}}]}}]} as unknown as DocumentNode<EndShiftMutation, EndShiftMutationVariables>;
+export const CompleteShiftDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CompleteShift"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"data"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ShiftIdInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"completeShift"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"data"},"value":{"kind":"Variable","name":{"kind":"Name","value":"data"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"status"}}]}}]}}]} as unknown as DocumentNode<CompleteShiftMutation, CompleteShiftMutationVariables>;
+export const CancelShiftDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CancelShift"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"data"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"CancelShiftInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"cancelShift"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"data"},"value":{"kind":"Variable","name":{"kind":"Name","value":"data"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"status"}},{"kind":"Field","name":{"kind":"Name","value":"cancellationReason"}}]}}]}}]} as unknown as DocumentNode<CancelShiftMutation, CancelShiftMutationVariables>;
+export const AssignStaffToShiftDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"AssignStaffToShift"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"data"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"AssignStaffToShiftInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"assignStaffToShift"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"data"},"value":{"kind":"Variable","name":{"kind":"Name","value":"data"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"assignments"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"staffId"}},{"kind":"Field","name":{"kind":"Name","value":"roleInShift"}},{"kind":"Field","name":{"kind":"Name","value":"status"}}]}}]}}]}}]} as unknown as DocumentNode<AssignStaffToShiftMutation, AssignStaffToShiftMutationVariables>;

@@ -1,0 +1,138 @@
+query ShiftManagementLookups($templatePagination: ShiftTemplatePaginationInput!) {
+  shiftTemplates(pagination: $templatePagination) {
+    items {
+      id
+      name
+      code
+      description
+      startTime
+      endTime
+      crossMidnight
+      color
+      isActive
+    }
+    total
+    page
+    pageCount
+  }
+}
+
+query ShiftManagementShifts($pagination: ShiftPaginationInput!) {
+  shifts(pagination: $pagination) {
+    items {
+      id
+      name
+      startAt
+      endAt
+      status
+      cancellationReason
+      ward {
+        id
+        name
+        code
+        department
+      }
+      leadStaff {
+        id
+        fullName
+        email
+        roles
+        status
+      }
+      shiftTemplate {
+        id
+        name
+        code
+        startTime
+        endTime
+        crossMidnight
+      }
+      assignments {
+        id
+        staffId
+        roleInShift
+        status
+        staff {
+          id
+          fullName
+          email
+          roles
+          status
+        }
+      }
+    }
+    total
+    page
+    pageCount
+  }
+}
+
+mutation CreateShiftTemplate($data: CreateShiftTemplateInput!) {
+  createShiftTemplate(data: $data) {
+    id
+    name
+    code
+    startTime
+    endTime
+    crossMidnight
+    isActive
+  }
+}
+
+mutation GenerateShiftRoster($data: GenerateShiftRosterInput!) {
+  generateShiftRoster(data: $data) {
+    id
+    name
+    startAt
+    endAt
+    status
+  }
+}
+
+mutation PublishShift($data: ShiftIdInput!) {
+  publishShift(data: $data) {
+    id
+    status
+  }
+}
+
+mutation StartShift($data: ShiftIdInput!) {
+  startShift(data: $data) {
+    id
+    status
+  }
+}
+
+mutation EndShift($data: ShiftIdInput!) {
+  endShift(data: $data) {
+    id
+    status
+  }
+}
+
+mutation CompleteShift($data: ShiftIdInput!) {
+  completeShift(data: $data) {
+    id
+    status
+  }
+}
+
+mutation CancelShift($data: CancelShiftInput!) {
+  cancelShift(data: $data) {
+    id
+    status
+    cancellationReason
+  }
+}
+
+mutation AssignStaffToShift($data: AssignStaffToShiftInput!) {
+  assignStaffToShift(data: $data) {
+    id
+    assignments {
+      id
+      staffId
+      roleInShift
+      status
+    }
+  }
+}

@@ -10,6 +10,7 @@ import {
     ArrowLeftOutlined, NodeIndexOutlined, BellOutlined,
     FlagOutlined,
     IdcardOutlined,
+    CalendarOutlined,
 } from '@ant-design/icons';
 import { Theater, Coins } from 'lucide-react';
 import { Roles } from '@/shared/utils/enums/roles';
@@ -107,6 +108,7 @@ export default function DashboardShell({
         if (pathname.startsWith('/dashboard/visit-procedures')) return 'visit-procedures';
         if (pathname.startsWith('/dashboard/ward-incidents')) return 'wards';
         if (pathname.startsWith('/dashboard/wards')) return 'wards';
+        if (pathname.startsWith('/dashboard/shifts')) return 'shifts';
         if (pathname.startsWith('/dashboard/lab-requests')) return 'lab-requests';
         if (pathname.startsWith('/dashboard/theatre-incidents')) return 'theatres';
         if (pathname.startsWith('/dashboard/theatres')) return 'theatres';
@@ -224,6 +226,13 @@ export default function DashboardShell({
                     label: 'Staff',
                     href: '/admins/staff',
                     allowedRoles: [Roles.ADMIN, Roles.DOCTOR],
+                },
+                {
+                    key: 'shifts',
+                    icon: <CalendarOutlined />,
+                    label: 'Shift Management',
+                    href: '/dashboard/shifts',
+                    allowedRoles: [Roles.ADMIN, Roles.DOCTOR, Roles.NURSE],
                 },
                 {
                     key: 'guest-management',
