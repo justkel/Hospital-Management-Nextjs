@@ -339,6 +339,16 @@ export default function Home() {
           letter-spacing: 0.12em;
           white-space: nowrap;
         }
+        @media (max-width: 390px) {
+          #wellflexia-home .home-preview-accent {
+            font-size: 26px !important;
+          }
+        }
+        @media (max-width: 359px) {
+          #wellflexia-home .home-preview-accent {
+            font-size: 24px !important;
+          }
+        }
         #wellflexia-home [class*="text-[7px]"],
         #wellflexia-home [class*="text-[8px]"],
         #wellflexia-home [class*="text-[9px]"] {
@@ -797,8 +807,9 @@ export default function Home() {
                 <span className="h-1.5 w-1.5 rounded-full !bg-[#1D9E75]" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.12em] !text-[#1D9E75]">A closer look</span>
               </div>
-              <h2 className="m-0 text-[29px] font-extrabold leading-tight tracking-[-0.035em] !text-[#14231A] sm:text-[38px] lg:text-[44px]">
-                See the care, <span className="!text-[#1D9E75]">not the complexity.</span>
+              <h2 className="m-0 text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.045em] !text-[#14231A]">
+                <span className="block">See the care,</span>
+                <span className="home-preview-accent mt-1 block font-sans font-bold italic uppercase tracking-[-0.06em] !text-[#1D9E75]">not the complexity.</span>
               </h2>
             </div>
             <p className="mx-auto mt-3 max-w-xl text-[13.5px] font-medium leading-relaxed !text-[#6b6b64] sm:text-[14px]">
@@ -810,7 +821,7 @@ export default function Home() {
             <div className={`preview-intro-reveal mx-auto max-w-lg lg:mx-0 ${previewIntroVisible ? 'is-visible' : ''}`}>
               <div className="flex flex-col gap-5">
                 <p className="preview-intro-stagger m-0 text-[10px] font-extrabold uppercase tracking-[0.14em] !text-[#1D9E75]">Thoughtfully connected</p>
-                <h3 className="preview-intro-stagger m-0 text-[20px] font-extrabold leading-snug tracking-[-0.025em] !text-[#14231A] sm:text-[26px]">
+                <h3 className="preview-intro-stagger m-0 text-[20px] font-semibold leading-snug tracking-[-0.025em] !text-[#14231A] sm:text-[26px]">
                   The details your team needs, right where they need them.
                 </h3>
               </div>
