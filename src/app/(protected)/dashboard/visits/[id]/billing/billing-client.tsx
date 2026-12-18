@@ -30,6 +30,9 @@ import ReconcileVisitModal, {
   ReconciledVisitResult,
 } from './components/ReconcileVisitModal';
 import BillingTabErrorBoundary from './components/BillingTabErrorBoundary';
+import BillingReviewPanel, {
+  VisitBillingReview,
+} from './components/BillingReviewPanel';
 import { subscribeToBillingChanges } from './billing-refresh';
 import { clientFetch } from '@/lib/clientFetch';
 
@@ -106,6 +109,12 @@ export default function BillingClient({
   const [creditBalance, setCreditBalance] = useState<number>(
     initialCreditBalance
   );
+  const [billingReview, setBillingReview] =
+    useState<VisitBillingReview | null>(null);
+  const [billingReviewLoading, setBillingReviewLoading] = useState(true);
+  const [billingReviewError, setBillingReviewError] = useState<string | null>(
+    null
+  );
 
   const [visitStatus, setVisitStatus] = useState<VisitStatus | undefined>(
     visit.status
@@ -155,6 +164,36 @@ export default function BillingClient({
   const handleCreditBalanceChange = useCallback((value: number) => {
     setCreditBalance(value);
   }, []);
+
+  const refreshBillingReview = useCallback(async () => {
+    setBillingReviewLoading(true);
+    setBillingReviewError(null);
+    try {
+      const response = await clientFetch(
+        `/api/visit-billing/review?visitId=${encodeURIComponent(visit.id)}`,
+        { cache: 'no-store' }
+      );
+      const body: {
+        review?: VisitBillingReview;
+        error?: string;
+      } = await response.json();
+
+      if (!response.ok || !body.review) {
+        throw new Error(body.error ?? 'Billing review could not be completed.');
+      }
+
+      setBillingReview(body.review);
+    } catch (error) {
+      setBillingReview(null);
+      setBillingReviewError(
+        error instanceof Error
+          ? error.message
+          : 'Billing review could not be completed.'
+      );
+    } finally {
+      setBillingReviewLoading(false);
+    }
+  }, [visit.id]);
 
   const refreshBillingState = useCallback(async () => {
     const [
@@ -220,10 +259,15 @@ export default function BillingClient({
   ]);
 
   useEffect(() => {
+    void refreshBillingReview();
+  }, [refreshBillingReview]);
+
+  useEffect(() => {
     return subscribeToBillingChanges(() => {
       void refreshBillingState();
+      void refreshBillingReview();
     });
-  }, [refreshBillingState]);
+  }, [refreshBillingState, refreshBillingReview]);
 
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -421,6 +465,13 @@ export default function BillingClient({
                 </p>
               </div>
             </div>
+
+            <BillingReviewPanel
+              review={billingReview}
+              loading={billingReviewLoading}
+              error={billingReviewError}
+              onRefresh={() => void refreshBillingReview()}
+            />
           </div>
         </div>
 
